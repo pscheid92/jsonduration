@@ -23,16 +23,15 @@ lint:
 
 # Format all Go files in place.
 fmt:
-    gofmt -w .
+    golangci-lint fmt ./...
 
 # Apply the Go toolchain's automated fixes and modernizers.
 fix:
     go fix ./...
 
-# Fail when go fix, gofmt, or go mod tidy would change something; used by check and CI.
+# Fail when go fix or go mod tidy would change something; used by check and CI. Formatting is checked by lint.
 fix-check:
     go fix -diff ./...
-    @test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
     go mod tidy -diff
 
 coverage:
