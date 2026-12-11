@@ -21,6 +21,7 @@ linters:
     - nakedret
     - nilerr
     - noctx
+    - nolintlint
     - prealloc
     - revive
     - unconvert
@@ -35,6 +36,16 @@ linters:
         text: "G115|G404"
 
   settings:
+    govet:
+      enable:
+        - nilness
+    staticcheck:
+      checks: ["all"] # the defaults leave out some style checks
+    misspell:
+      locale: US
+    nolintlint: # every //nolint names a linter and says why
+      require-explanation: true
+      require-specific: true
     lll:
       line-length: 120
       tab-width: 4
@@ -47,3 +58,16 @@ linters:
         - diagnostic
         - performance
         - style
+
+issues:
+  # The defaults show at most 50 issues per linter and 3 of the same kind, and hide the rest.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
